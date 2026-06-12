@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Terrace Café – Karachi's Favorite Late-Night Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">The Terrace <span>Café</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-ctas">
+    <button class="btn btn-outline" onclick="openCart()">🛒 Cart <span class="cart-count" id="cart-count">0</span></button>
+    <a href="tel:03308377223" class="btn btn-primary">📞 Call Us</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home" onclick="closeMobileMenu()">Home</a>
+  <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="tel:03308377223" class="btn btn-primary">📞 Call 0330 8377223</a>
+  <button class="btn btn-outline" style="color:var(--dark);border-color:var(--dark)" onclick="openCart();closeMobileMenu()">🛒 Order Now</button>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">Karachi's #1 Late-Night Café</div>
+      <h1 class="hero-title">Karachi's Favorite <span class="accent">Late-Night</span> Café Experience</h1>
+      <p class="hero-sub">Fresh Parathas, Premium Tea, Burgers, Waffles &amp; More — Delivered To Your Doorstep.</p>
+      <p class="hero-open">Open Daily · Pickup &amp; Delivery Available · 500+ Happy Reviews</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary btn-lg">🛒 Order Online</a>
+        <a href="#menu" class="btn btn-outline btn-lg">📖 View Menu</a>
+      </div>
+      <div class="hero-features">
+        <span class="hero-feature">Fast Delivery</span>
+        <span class="hero-feature">Fresh Ingredients</span>
+        <span class="hero-feature">Open Until 4 AM</span>
+        <span class="hero-feature">500+ Reviews</span>
+      </div>
+    </div>
+    <div class="hero-visual fade-up" style="transition-delay:.2s">
+      <div style="position:relative;width:100%;max-width:420px">
+        <div class="food-grid">
+          <div class="food-card">
+            <span class="emoji">☕</span>
+            <div class="name">Doodh Patti Chai</div>
+            <div class="price">Rs 220</div>
+            <span class="floating-badge">Popular</span>
+          </div>
+          <div class="food-card">
+            <span class="emoji">🍔</span>
+            <div class="name">Monster Burger</div>
+            <div class="price">Rs 799</div>
+          </div>
+          <div class="food-card">
+            <span class="emoji">🥙</span>
+            <div class="name">Special Paratha</div>
+            <div class="price">Rs 450</div>
+          </div>
+          <div class="food-card">
+            <span class="emoji">🧇</span>
+            <div class="name">Special Waffle</div>
+            <div class="price">Rs 499</div>
+          </div>
+        </div>
+        <div class="review-float">⭐ <span>4.7/5</span> · 507+ Reviews on Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div id="trust">
+  <div class="trust-grid">
+    <div class="trust-item"><span class="icon">⭐</span><strong>507+</strong> Verified Reviews</div>
+    <div class="trust-item"><span class="icon">🚚</span><strong>Fast</strong> Delivery</div>
+    <div class="trust-item"><span class="icon">🥘</span><strong>Freshly</strong> Made</div>
+    <div class="trust-item"><span class="icon">☕</span><strong>Premium</strong> Tea Selection</div>
+    <div class="trust-item"><span class="icon">🍔</span><strong>Signature</strong> Burgers</div>
+    <div class="trust-item"><span class="icon">🧇</span><strong>Delicious</strong> Waffles</div>
+    <div class="trust-item"><span class="icon">📍</span><strong>North</strong> Nazimabad</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-eyebrow">Customer Favorites</div>
+      <h2 class="section-title">Our Signature Menu</h2>
+      <p class="section-sub">From rich doodh patti to loaded burgers — every item made fresh, every order with care.</p>
+    </div>
+    <div class="menu-top" style="margin-top:2.5rem">
+      <div class="menu-filter" id="filter-btns">
+        <button class="filter-btn active" data-cat="all">All Items</button>
+        <button class="filter-btn" data-cat="tea">☕ Tea</button>
+        <button class="filter-btn" data-cat="parathas">Parathas</button>
+        <button class="filter-btn" data-cat="burgers">🍔 Burgers</button>
+        <button class="filter-btn" data-cat="waffles">🧇 Waffles</button>
+        <button class="filter-btn" data-cat="drinks">🥤 Drinks</button>
+        <button class="filter-btn" data-cat="sides">🍟 Sides</button>
+      </div>
+      <div class="menu-search">
+        <input type="text" id="menu-search" placeholder="Search menu..." oninput="filterMenu()"/>
+      </div>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-eyebrow">How We Serve You</div>
+      <h2 class="section-title">Every Order, Our Best</h2>
+      <p class="section-sub">Multiple ways to enjoy The Terrace Café — we bring the experience to you.</p>
+    </div>
+    <div class="services-grid fade-up">
+      <div class="service-card">
+        <span class="service-icon">🛒</span>
+        <div class="service-title">Online Ordering</div>
+        <p class="service-desc">Order directly from our menu — pick your favorites, customize, and pay your way.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🚗</span>
+        <div class="service-title">Home Delivery</div>
+        <p class="service-desc">Fast delivery throughout North Nazimabad and surrounding areas. Warm food at your door.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏪</span>
+        <div class="service-title">Order Pickup</div>
+        <p class="service-desc">Skip the wait. Place your order online and collect it ready when you arrive.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🌙</span>
+        <div class="service-title">Late Night Service</div>
+        <p class="service-desc">Open until 4 AM every day. Because great cravings don't follow a schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner fade-up">
+      <div class="about-visual">
+        <span class="about-big-emoji">☕</span>
+        <p style="color:rgba(255,255,255,.5);font-size:.85rem;margin-bottom:1rem">North Nazimabad's favorite since day one</p>
+        <div>
+          <span class="about-tag">Doodh Patti</span>
+          <span class="about-tag">Parathas</span>
+          <span class="about-tag">Waffles</span>
+          <span class="about-tag">Burgers</span>
+          <span class="about-tag">Late Night</span>
+          <span class="about-tag">Delivery</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-eyebrow">About Us</div>
+        <h2 class="section-title">Made With Care, Served With Pride</h2>
+        <p class="section-sub">The Terrace Café is one of North Nazimabad's favorite food destinations — known for delicious parathas, premium tea varieties, burgers, waffles, and refreshing beverages.</p>
+        <div class="about-mission">
+          Our mission: deliver quality food, exceptional service, and a memorable café experience — every single time.
+        </div>
+        <p style="color:rgba(255,255,255,.55);font-size:.875rem;line-height:1.7">Whether you're joining friends for tea, enjoying a late-night meal, or ordering delivery at home — we make every order special.</p>
+        <div class="stats-row">
+          <div class="stat-box"><span class="stat-num" data-count="500">0</span><div class="stat-label">Customer Reviews</div></div>
+          <div class="stat-box"><span class="stat-num" data-count="1000">0</span><div class="stat-label">Monthly Orders</div></div>
+          <div class="stat-box"><span class="stat-num">4.7<small style="font-size:1rem">/5</small></span><div class="stat-label">Customer Rating</div></div>
+          <div class="stat-box"><span class="stat-num" style="font-size:1.2rem">4 AM</span><div class="stat-label">Closing Time</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-eyebrow">Testimonials</div>
+      <h2 class="section-title">What Customers Say</h2>
+      <p class="section-sub">Over 507 verified reviews and counting — here's what people love about us.</p>
+    </div>
+    <div class="reviews-grid fade-up">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The best Doodh Patti Chai in Karachi. Their Special Paratha is absolutely amazing — I order almost every week."</p>
+        <div class="review-author">— Ahmed K.</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Fast delivery and excellent food quality every single time. Never once been disappointed."</p>
+        <div class="review-author">— Sarah M.</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The Monster Burger is worth every rupee. Perfectly loaded and absolutely delicious."</p>
+        <div class="review-author">— Hassan R.</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Perfect late-night food spot. Nothing beats their chai and paratha combo at 2 AM."</p>
+        <div class="review-author">— Bilal S.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner fade-up">
+      <div>
+        <div class="section-eyebrow">Visit Us</div>
+        <h2 class="section-title">Find The Terrace Café</h2>
+        <p class="section-sub" style="margin-bottom:2rem">We're open daily until 4 AM. Drop in, call ahead, or order online — we're always ready.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-item-title">Address</div>
+              <div class="contact-item-text">B72 Block L North Nazimabad,<br>Karachi 74600</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-item-title">Phone</div>
+              <div class="contact-item-text">0330 8377223</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕒</div>
+            <div>
+              <div class="contact-item-title">Hours</div>
+              <div class="contact-item-text">Open Daily · Until 4 AM</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-btns">
+          <a href="https://maps.google.com/?q=B72+Block+L+North+Nazimabad+Karachi" target="_blank" class="btn btn-primary">📍 Get Directions</a>
+          <a href="tel:03308377223" class="btn btn-dark">📞 Call Now</a>
+          <a href="#menu" class="btn btn-outline" style="color:var(--dark);border-color:var(--gray-200)">🛒 Order Online</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.8177897661394!2d67.0535!3d24.9226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU1JzIxLjQiTiA2N8KwMDMnMTIuNiJF!5e0!3m2!1sen!2s!4v1000000000000!5m2!1sen!2s"
+          width="100%" height="100%" style="border:0" allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-final-content fade-up">
+    <div class="section-eyebrow" style="justify-content:center;color:var(--amber)">Ready to Order?</div>
+    <h2 class="section-title">Hungry? Let's Get Your Order Started</h2>
+    <p class="section-sub">Freshly Prepared · Fast Delivery · Customer Favorites · Open Until 4 AM</p>
+    <div class="cta-btns">
+      <a href="#menu" class="btn btn-primary btn-lg">🛒 Order Now</a>
+      <a href="tel:03308377223" class="btn btn-outline btn-lg">📞 Call 0330 8377223</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>The Terrace Café</span> · B72 Block L North Nazimabad, Karachi · Open Until 4 AM · 0330 8377223</p>
+</footer>
+
+<!-- STICKY ORDER BTN -->
+<button class="btn btn-primary sticky-order" id="sticky-order" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+  🛒 Order Now
+</button>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/923308377223" target="_blank" class="wa-btn" title="WhatsApp Us">💬</a>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h2>🛒 Your Cart</h2>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty"><span class="emoji">🛍️</span>Your cart is empty.<br><small>Add items from the menu!</small></div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-summary">
+      <div class="cart-summary-row"><span>Subtotal</span><span id="cart-subtotal">Rs 0</span></div>
+      <div class="cart-summary-row"><span>Delivery Fee</span><span>Rs 100</span></div>
+      <div class="cart-summary-row"><span>Tax (5%)</span><span id="cart-tax">Rs 0</span></div>
+      <div class="cart-total-row"><span>Total</span><span id="cart-total">Rs 0</span></div>
+    </div>
+    <div class="cart-footer-btns">
+      <button class="btn btn-outline btn-full" style="color:var(--dark);border-color:var(--gray-200)" onclick="closeCart()">Continue Shopping</button>
+      <button class="btn btn-primary btn-full" onclick="openCheckout()">Proceed To Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🔒 Secure Checkout</h2>
+      <button class="modal-close" onclick="closeCheckout()">×</button>
+    </div>
+    <div class="modal-body" id="checkout-body">
+      <!-- dynamically rendered -->
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
